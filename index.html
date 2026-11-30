@@ -1569,7 +1569,7 @@ function applySettings(){const keys=['tz','quality','boot','autoEp','format','na
   const mm=APPLIED.menuMode!==SET.menuMode||APPLIED.format!==SET.format;keys.forEach(k=>APPLIED[k]=SET[k]);APPLIED.fav=SET.fav.slice();applyNav();if(mm)rebuildMain();
   document.querySelectorAll('.pclock').forEach(c=>{c.outerHTML=clockHTML();});return true;}
 const SET={tz:7,quality:0,boot:true,autoEp:true,format:0,navF:true,navS:true,navC:true,menuMode:1,fav:[0,1,2,3,4,5,6,7,8]};
-const APPLIED={...SET,fav:SET.fav.slice()};
+const APPLIED={...SET,fav:SET.fav.slice()};/* ?set=menuMode:0,navF:0 presets settings (case-study captures) */(()=>{const m=/[?&]set=([^&]*)/.exec(location.search);if(!m)return;decodeURIComponent(m[1]).split(',').forEach(p=>{const [k,v]=p.split(':');if(!(k in SET)||k==='fav')return;const b=typeof SET[k]==='boolean';const x=b?(v==='1'||v==='true'):+v;SET[k]=x;APPLIED[k]=x;});})();
 const TZ=[['Moscow','UTC+3'],['Kyiv','UTC+1 / UTC+2'],['Berlin','UTC+1 / UTC+2'],['New York','UTC-5 / UTC-4'],['London','UTC+0 / UTC+1'],['Chicago','UTC-6 / UTC-5'],['Denver','UTC-7 / UTC-6'],['Los Angeles','UTC-8 / UTC-7']];
 const QUAL=[['Auto','Automatic quality'],['High','Best picture quality'],['Medium','Balance of quality and speed'],['Low','Lowest data usage']];
 const SMENU=[{g:'Live TV'},{id:'tz',t:'Time zone'},{id:'sort',t:'Favourite channel order'},{g:'Archive'},{id:'arch',t:'Archive settings'},{g:'Interface'},{id:'format',t:'Live TV screen format'},{id:'nav',t:'Navigation panel'},{g:'Account & info'},{id:'acc',t:'My account'},{id:'about',t:'About the app'},{id:'contact',t:'Contact information'}];
@@ -2385,7 +2385,7 @@ $('#full').addEventListener('click',()=>document.body.classList.contains('full')
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('full'))setFull(false);});
 if(0)document.addEventListener('keydown',e=>{if(['f','F','a','A'].includes(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopPropagation();document.body.classList.contains('full')?exitFull():goFull();}},true);
 if(/[?&]full\b/.test(location.search)||location.hash==='#full')setFull(true);
-const START_LIVE=/[?&]start=live/.test(location.search);if(START_LIVE){st.sel=st.mf=ITEMS.findIndex(x=>x.id==='live');}P=START_LIVE?LivePage():ArchPage(null);pagesEl.appendChild(P.root);syncMenu(false);P.layout(false);spec();if(window.top===window.self)vp.focus();
+if(/[?&]set=/.test(location.search)){applyNav();st.mode=mainMode();}const START_LIVE=/[?&]start=live/.test(location.search);if(START_LIVE){st.sel=st.mf=ITEMS.findIndex(x=>x.id==='live');}P=START_LIVE?LivePage():ArchPage(null);pagesEl.appendChild(P.root);syncMenu(false);P.layout(false);spec();if(window.top===window.self)vp.focus();
 
 
 document.querySelectorAll('[data-wv]').forEach(b=>b.addEventListener('click',()=>{WATCHED_EMPTY=b.dataset.wv==='0';document.querySelectorAll('[data-wv]').forEach(x=>x.setAttribute('aria-pressed',x===b));
