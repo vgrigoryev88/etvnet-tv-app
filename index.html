@@ -2342,11 +2342,19 @@ function goTo(next,opt={}){
   if(st.busy)return;
   /* returning to Favourites: rebuild it so items un-favourited on the content page disappear */
   if(next&&next.name==='fav'&&opt.push===false&&next.items){const n2=FavPage();if(n2.items){const k=n2.items.length;n2.area=next.area;n2.gr=Math.min(next.gr,Math.max(0,Math.ceil(k/3)-1));n2.gc=Math.min(next.gc,Math.max(0,k-1-n2.gr*3));}next=n2;}st.busy=true;stopMarquee();hideRing();
-  const old=P;if(opt.reset)STACK=[];else if(opt.push!==false)STACK.push(old);st.zone='content';st.mode=next.mode;st.mf=st.sel;if(opt.menu!=null){st.zone='menu';st.mf=opt.menu;}syncMenu();
-  old.root.style.transition=T(['opacity'],M.fadeOut,M.exit);old.root.style.opacity=0;
-  setTimeout(()=>{old.root.remove();P=next;P.root.style.opacity=0;P.root.querySelectorAll('.pclock').forEach(c=>{if(!c.closest('.ptop'))c.outerHTML=clockHTML();else c.outerHTML=clockHTML();});pagesEl.appendChild(P.root);P.layout(false);hideRing();void P.root.offsetWidth;
-    P.root.style.transition=T(['opacity'],M.fadeIn,M.enter);P.root.style.opacity=1;
-    setTimeout(()=>{st.busy=false;P.layout(true);spec();},ms(M.fadeIn*0.6));},ms(M.fadeOut));
+  const old=P;if(opt.reset)STACK=[];else if(opt.push!==false)STACK.push(old);
+  /* to or from the full-screen TV guide: the whole screen, menu included, fades out, then the new screen fades in.
+     The menu changes shape while invisible, so it never slides or collapses on screen. */
+  const swap=(old.name==='epgpage'||next.name==='epgpage')&&(old.mode==='hide')!==(next.mode==='hide')&&opt.menu==null,FO=swap?M.fadeOut*2:M.fadeOut,FI=swap?M.fadeIn*1.5:M.fadeIn;
+  st.zone='content';st.mf=st.sel;if(opt.menu!=null){st.zone='menu';st.mf=opt.menu;}
+  if(swap){menu.style.transition=T(['opacity'],FO,M.exit);menu.style.opacity=0;}else{st.mode=next.mode;syncMenu();}
+  old.root.style.transition=T(['opacity'],FO,M.exit);old.root.style.opacity=0;
+  setTimeout(()=>{old.root.remove();P=next;P.root.style.opacity=0;P.root.querySelectorAll('.pclock').forEach(c=>{if(!c.closest('.ptop'))c.outerHTML=clockHTML();else c.outerHTML=clockHTML();});pagesEl.appendChild(P.root);P.layout(false);hideRing();
+    if(swap){st.mode=next.mode;syncMenu(false);menu.style.opacity=0;}
+    void P.root.offsetWidth;
+    P.root.style.transition=T(['opacity'],FI,M.enter);P.root.style.opacity=1;
+    if(swap&&next.mode!=='hide'){menu.style.transition=T(['opacity'],FI,M.enter);menu.style.opacity=1;}
+    setTimeout(()=>{st.busy=false;P.layout(true);spec();},ms(FI*0.6));},ms(FO));
 }
 function goBack(){if(!STACK.length){toMenu();return;}goTo(STACK.pop(),{push:false});}
 function goBackTo(name){let p=null;while(STACK.length){p=STACK.pop();if(p.name===name)break;}if(p)goTo(p,{push:false});}
