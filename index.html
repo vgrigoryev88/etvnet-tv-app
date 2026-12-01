@@ -2108,7 +2108,7 @@ const clk=min=>{min=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(
 const LP={start:30,end:100,now:64};
 /* ?clips=1: two real clips instead of the abstract test clip (case-study recordings).
    Each programme (and channel) alternates between them, so a seek across a programme border or a channel switch visibly changes the picture.
-   a.mp4 — Big Buck Bunny © Blender Foundation, CC BY 3.0; b.mp4 — classroom footage supplied by etvnet. */
+   a.mp4 — Big Buck Bunny © Blender Foundation, CC BY 3.0; b.mp4 — classroom clip supplied by Vlad. */
 const CLIPS=/[?&]clips=1/.test(location.search)?[{src:'v/a.mp4',d:18,t:'v/ta/'},{src:'v/b.mp4',d:59,t:'v/tb/'}]:null;
 function PlayerPage(kind,info){
   const live=kind==='live';
