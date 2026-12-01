@@ -347,11 +347,11 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padd
 .llh{position:absolute;height:48px;display:flex;align-items:center;justify-content:space-between}.llh b{font:600 40px/48px Inter,sans-serif}.llh span{font:400 28px/36px Inter,sans-serif;color:var(--mute)}
 .llrow{position:absolute;height:208px;box-sizing:border-box;border-radius:16px;background:#181515;box-shadow:inset 0 0 0 2px #434141;padding:16px;display:flex;gap:24px}
 .llrow.on{box-shadow:none}
-.llp{flex:none;width:352px;height:176px;border-radius:16px;background:linear-gradient(135deg,#302C2C,#1b1818);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.llp img{width:160px;height:160px;border-radius:12px;object-fit:cover;clip-path:inset(6px round 12px)}.llp span{font:600 32px/40px Inter,sans-serif;color:var(--mute);text-align:center;padding:0 16px}
-.llc{flex:1;min-width:0;display:flex;flex-direction:column}.llt{display:flex;align-items:center;gap:12px}.llt b{font:600 32px/40px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.llf{margin-left:auto;display:flex}
+.llp{flex:none;width:176px;height:176px;box-sizing:border-box;border-radius:16px;background:linear-gradient(180deg,#4A4A4A,#0A0A0A);box-shadow:inset 0 0 0 2px #434141;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.llp img{width:148px;height:148px;border-radius:16px;object-fit:cover}.llp span{font:600 32px/40px Inter,sans-serif;color:var(--mute);text-align:center;padding:0 16px}
+.llc{flex:1;min-width:0;display:flex;flex-direction:column}.llt{display:flex;align-items:center;gap:12px}.llt b{font:600 40px/48px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.llf{margin-left:auto;display:flex;align-self:flex-start;width:56px;height:56px;margin-bottom:-8px;align-items:center;justify-content:center;flex:none}
 .lld{font:400 28px/40px Inter,sans-serif;color:var(--txt2);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lltm{margin-top:auto;font:500 24px/32px Inter,sans-serif;color:var(--mute)}.llbar{height:8px;border-radius:4px;background:#242020;margin:12px 0}.llbar u{display:block;height:8px;border-radius:4px;background:var(--txt)}
+.llpb{margin-top:auto;display:flex;align-items:center;gap:16px}.lltm{flex:none;font:500 28px/32px Inter,sans-serif;color:#918989}.llbar{flex:1;height:8px;border-radius:4px;background:#242020}.llbar u{display:block;height:8px;border-radius:4px;background:var(--txt)}
 .llrow.on .llbar u{background:#2FBF71}
 .lla{flex:none;width:64px;border-radius:8px;background:#242020;display:flex;align-items:center;justify-content:center;transition:background-color .2s linear}.llrow.on .lla{background:var(--red)}
 .lmask{position:absolute;top:144px;height:16px;background:var(--bg);visibility:hidden}
@@ -765,6 +765,7 @@ function ArchPage(restore){
 
 /* ================= Прямой эфир · формат “Список” (Настройки → Формат экрана прямого эфира) ================= */
 const LL_CATS=[['Favourites',4],['Main',6],['Entertainment',5],['News',5],['Movies',4],['Educational',4],['Music',3],['Kids',3]];
+const LT_NAMES=['Publika','2×2','RBC','Crime and Punishment','Kinohit','Zee TV','NTV America Elite','CBC','NTV Serial','Zhivi!','Match Premier','Vesyoloe TV','Epoque','Game HD','ATR','Eurosport 1','RT','Ukraine Today','Kinopalitra','Channel 19','Shant','Ekh','FilmUA Drama'];
 const LL_EXTRA=['History','Our Music','Super','Mom','RBC','Zee TV','CBC','NTV Serial','Zhivi!','TV2 Latvia','Karusel','Cartoon','Music of Channel One','Dom Kino','Kinohit','Zvezda','Mir','Kultura','Spas','Yu','Pyatnitsa!','Euronews','RTVi','Vremya'];
 const LL_PROG=['Grandma’s recipes','Weekly weather','Secrets of great paintings','Economy today','News','Series “Neighbours”, S2 E15','Movie “Homecoming”','Documentary series “Secrets of the Ocean”','Morning broadcast','Music chart'];
 const plCh=n=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?'Channel':m>=2&&m<=4&&(h<12||h>14)?'Channels':'Channels');};
@@ -774,7 +775,7 @@ function LiveListPage(){
   // rows data with category headers
   let y=264,k=0;o.rows=[];o.heads=[];
   LL_CATS.forEach(([cat,n],ci)=>{o.heads.push({ci,y,cat,n});y+=HDR;for(let i=0;i<n;i++){const id=k++;const real=id<CHANNELS.length?CHANNELS[id]:null;
-      o.rows.push({ci,y,name:real?real.name:LL_EXTRA[(id-CHANNELS.length)%LL_EXTRA.length],img:real?real.img:null,ch:id%9,prog:LL_PROG[id%LL_PROG.length],p:15+(id*29)%75,fav:ci===0});y+=RS;}y+=16;});
+      const LTX=LT_NAMES.map((n,j)=>j).filter(j=>j!==1),xj=LTX[(id-CHANNELS.length)%LTX.length];o.rows.push({ci,y,name:real?real.name:LT_NAMES[xj],img:real?real.img:null,src:real?'c/chn'+real.img+'.jpg':'img/lt'+xj+'.jpg',ch:id%9,prog:LL_PROG[id%LL_PROG.length],p:15+(id*29)%75,fav:ci===0});y+=RS;}y+=16;});
   o.total=y-16-RS+RH;
   // layers
   o.v=el('div','abs m',{left:'0',top:'0',width:'1920px'});const clip=el('div','abs',{left:'0',top:'144px',width:'1920px',height:'936px',overflow:'hidden'});o.root.appendChild(clip);
@@ -784,8 +785,8 @@ function LiveListPage(){
   let tx=0;o.tabs=LL_CATS.map(([t])=>{const w=chipW(t);const c=el('div','chip',{left:(X+tx)+'px',top:'164px',width:w+'px'},t);tx+=w+16;o.tabsEl.appendChild(c);return c;});
   o.heads.forEach(h=>{const e=el('div','llh',{left:X+'px',top:h.y+'px',width:W+'px'});e.innerHTML='<b></b><span>'+plCh(h.n)+'</span>';e.querySelector('b').textContent=h.cat;o.v.appendChild(e);});
   o.rowEls=o.rows.map(r=>{const e=el('div','llrow',{left:X+'px',top:r.y+'px',width:W+'px'});
-    e.innerHTML='<div class="llp">'+(r.img!=null?'<img src="c/chn'+r.img+'.jpg" width="160" height="160">':'<span></span>')+'</div><div class="llc"><div class="llt"><b></b>'+(r.fav?'<i class="llf">'+IC.favOn.replace(/width="40" height="40"/,'width="28" height="28"')+'</i>':'')+'</div><div class="lld"></div><div class="lltm">12:00 - 12:50</div><div class="llbar"><u style="width:'+r.p+'%"></u></div></div><div class="lla"><svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M9 5l7 7-7 7" stroke="#F7F5F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
-    e.querySelector('b').textContent=r.name;e.querySelector('.lld').textContent=r.prog;if(r.img==null)e.querySelector('.llp span').textContent=r.name;o.v.appendChild(e);return e;});
+    e.innerHTML='<div class="llp">'+'<img src="'+r.src+'" width="148" height="148">'+'</div><div class="llc"><div class="llt"><b></b>'+'<i class="llf">'+IC.fav.replace(/width="40" height="40"/,'width="44" height="44"')+'</i></div><div class="lld"></div><div class="llpb"><div class="lltm">12:00 - 12:50</div><div class="llbar"><u style="width:'+r.p+'%"></u></div></div></div><div class="lla"><svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M9 5l7 7-7 7" stroke="#F7F5F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+    e.querySelector('b').textContent=r.name;e.querySelector('.lld').textContent=r.prog;o.v.appendChild(e);return e;});
   o.track=el('div','sbar',{left:'1856px',top:'264px',height:'768px'});o.thumb=el('u');o.track.appendChild(o.thumb);o.root.appendChild(o.track);
   /* sticky section header: stays under the info bar while its section scrolls, the next one pushes it out */
   o.stk=el('div','lstk',{left:(X-16)+'px',width:(W+32)+'px'});o.stk.innerHTML='<div class="llh" style="left:16px;top:16px;width:'+W+'px"><b></b><span></span></div>';o.mask=el('div','lmask',{left:(X-16)+'px',width:(W+32)+'px'});o.root.appendChild(o.mask);o.root.appendChild(o.stk);
@@ -2567,7 +2568,7 @@ document.addEventListener('keyup',e=>{
 
 IC.epg='<svg width="40" height="40" viewBox="0 0 56 56" fill="none"><path d="M20.8889 19.1111V12M35.1111 19.1111V12M19.1111 26.2222H36.8889M15.5556 44H40.4444C42.4081 44 44 42.4081 44 40.4444V19.1111C44 17.1474 42.4081 15.5556 40.4444 15.5556H15.5556C13.5919 15.5556 12 17.1474 12 19.1111V40.4444C12 42.4081 13.5919 44 15.5556 44Z" stroke="#F7F5F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* каналы: “Телепрограмма” + избранное канала */
-const LT_NAMES=['Publika','2×2','RBC','Crime and Punishment','Kinohit','Zee TV','NTV America Elite','CBC','NTV Serial','Zhivi!','Match Premier','Vesyoloe TV','Epoque','Game HD','ATR','Eurosport 1','RT','Ukraine Today','Kinopalitra','Channel 19','Shant','Ekh','FilmUA Drama'];
+
 {const chName=k=>k<CHANNELS.length?CHANNELS[k].name:LL_EXTRA[(k-CHANNELS.length)%LL_EXTRA.length];
  const mkCh=(name,ch,prog,img=null,fav=false)=>{const fk='ch:'+name;if(fav&&FAVS[fk]==null)FAVS[fk]=true;return {level:'ch',title:name,ch:ch%9,prog,img,fk};};
  const G0=LiveGridPage;LiveGridPage=function(...a){const o=G0(...a);o.lp=()=>{if(o.area!=='grid')return null;const r=o.tiles[o.fr],t=r&&r[o.fc[o.fr]||0];if(!t)return null;return mkCh(LT_NAMES[t.k],t.k,LL_PROG[t.k%LL_PROG.length],null,t.ci===0);};return o;};
