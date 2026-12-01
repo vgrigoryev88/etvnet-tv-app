@@ -2106,6 +2106,10 @@ const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.flo
 const clk=min=>{min=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0');};
 /* live program: Ночной эфир 00:30–01:40, now 01:04 */
 const LP={start:30,end:100,now:64};
+/* ?clips=1: two real clips instead of the abstract test clip (case-study recordings).
+   Each programme (and channel) alternates between them, so a seek across a programme border or a channel switch visibly changes the picture.
+   a.mp4 — Big Buck Bunny © Blender Foundation, CC BY 3.0; b.mp4 — classroom footage supplied by etvnet. */
+const CLIPS=/[?&]clips=1/.test(location.search)?[{src:'v/a.mp4',d:18,t:'v/ta/'},{src:'v/b.mp4',d:59,t:'v/tb/'}]:null;
 function PlayerPage(kind,info){
   const live=kind==='live';
   const o={name:'player',live,mode:'hide',root:el('div','page'),lvl:'btn',bi:0,ui:true,playing:true,p:0,ch:info.ch||0,cf:info.ch||0,fk:info.fk||('ch'+(info.ch||0)),srvN:0,now:(2*1440+LP.now)*60};
@@ -2121,14 +2125,16 @@ function PlayerPage(kind,info){
   const hmsS=t=>{t=Math.floor(t);return clk(Math.floor(t/60))+':'+String(((t%60)+60)%60).padStart(2,'0');};
   o.vpos=()=>live?AB(o.prog)+o.p:o.p;
   o.v=el('video','pvv');o.v.muted=true;o.v.loop=true;o.v.playsInline=true;o.v.autoplay=true;o.v.preload='auto';
-  o.v.innerHTML='<source src="v/test.webm" type="video/webm"><source src="v/test.mp4" type="video/mp4">';
+  if(!CLIPS)o.v.innerHTML='<source src="v/test.webm" type="video/webm"><source src="v/test.mp4" type="video/mp4">';
+  o.clipOf=pi=>CLIPS[((live?pi+o.ch:(info.n||0))%2+2)%2];
+  o.setClip=function(c){if(o.curClip===c)return;o.curClip=c;o.v.src=c.src;try{o.v.load();}catch(e){}};
   o.vclk=el('div','pvclk');
-  o.syncVid=function(){const v=o.v,d=v.duration||600,want=((o.vpos()%d)+d)%d;
+  o.syncVid=function(){const v=o.v;if(CLIPS)o.setClip(o.clipOf(o.pi));const d=CLIPS?o.curClip.d:(v.duration||600),pos=CLIPS?o.p:o.vpos(),want=((pos%d)+d)%d;
     if(v.readyState>=1&&Math.abs(v.currentTime-want)>1.5){try{v.currentTime=want;}catch(e){}}
     if(o.playing){if(v.paused){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}}else if(!v.paused)v.pause();
     o.vclk.innerHTML=live?'<b>'+hmsS(o.vpos())+'</b><span>'+(o.prog.di===1?'Yesterday · ':'')+o.prog.name+'</span>':'<b>'+mmss(o.p)+'</b>';};
   o.v.addEventListener('loadedmetadata',()=>o.syncVid());
-  o.paintVid();o.vid.appendChild(o.v);o.vid.appendChild(o.vclk);
+  o.paintVid();o.vid.appendChild(o.v);o.vid.appendChild(o.vclk);if(CLIPS)o.vclk.style.display='none';
   // top section
   o.top=el('div','ptop');o.root.appendChild(o.top);
   o.paintTop=function(){const c=chOf(o.ch);
@@ -2190,6 +2196,7 @@ function PlayerPage(kind,info){
     o.track.classList.toggle('seek',o.lvl==='seek');o.fill.style.width=(f*100)+'%';o.knob.style.left=(f*100)+'%';
     if(live){o.track.style.setProperty('--edge',(edge*100)+'%');}
     const ui0=o.ui&&!o.epg;o.thumb.style.opacity=o.slab.style.opacity=sk&&ui0?1:0;const tx=Math.max(48,Math.min(1872-576,48+f*1824-288));o.thumb.style.left=tx+'px';
+    if(CLIPS&&sk){const c=o.clipOf(SR?o.sk.fi:o.pi),sp=SR?o.sk.sp:o.sp,im=o.thumb.querySelector('img'),nu=c.t+(Math.floor(((sp%c.d)+c.d)%c.d)%Math.floor(c.d))+'.jpg';if(im.getAttribute('src')!==nu)im.setAttribute('src',nu);}
     const sabs=SR?AB(SR)+o.sk.sp:0;o.thumb.querySelector('span').textContent=live?clk(Math.floor((sk?sabs:AB(o.prog)+o.p)/60)%1440):mmss(sk?o.sp:o.p);
     const tt=TINT[(Math.floor(f*10)+(SR?o.sk.fi:0))%TINT.length];
     if(sk){const sb=o.slab.querySelector('b'),ss=o.slab.querySelector('span'),se=o.slab.querySelector('em');

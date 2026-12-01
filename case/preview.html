@@ -3,4 +3,8 @@
 <div><video src="live_list.mp4" muted autoplay loop playsinline></video><p id="t0"></p></div>
 <div><video src="live_grid.mp4" muted autoplay loop playsinline></video><p id="t1"></p></div>
 <div><video src="live_guide.mp4" muted autoplay loop playsinline></video><p id="t2"></p></div>
+<div><video src="player_seek.mp4" muted autoplay loop playsinline></video><p id="t3"></p></div>
+<div><video src="player_guide.mp4" muted autoplay loop playsinline></video><p id="t4"></p></div>
+<div><video src="player_channels.mp4" muted autoplay loop playsinline></video><p id="t5"></p></div>
+<div><video src="player_server.mp4" muted autoplay loop playsinline></video><p id="t6"></p></div>
 <script>const vs=document.querySelectorAll('video');setInterval(()=>vs.forEach((v,i)=>document.getElementById('t'+i).textContent=v.src.split('/').pop()+' '+v.currentTime.toFixed(1)+' / '+(v.duration||0).toFixed(1)+' ready '+v.readyState),200);</script>
