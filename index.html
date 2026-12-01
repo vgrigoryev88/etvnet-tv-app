@@ -2592,6 +2592,8 @@ IC.epg='<svg width="40" height="40" viewBox="0 0 56 56" fill="none"><path d="M20
 
  /* “Архив каналов” (экран и ряд на главной архива) — это ссылки на архивы каналов, долгого нажатия там нет */
  const A1=ArchPage;ArchPage=function(...a){const o=A1(...a);const f=o.lp;o.lp=()=>AR[o.fr].k==='chn'?null:f();return o;};}
+/* the first screen was built before the long-press hooks above existed: rebuild it so OK-hold works there too */
+{const nu=START_LIVE?LivePage():ArchPage(null);if(P&&!P.lp&&nu.lp&&STACK.length===0){P.root.replaceWith(nu.root);P=nu;P.layout(false);}}
 
 
 /* ===== showcase remote: mirrors the keyboard and sends keys when clicked ===== */
