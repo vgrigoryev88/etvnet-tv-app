@@ -347,8 +347,8 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padd
 .llh{position:absolute;height:48px;display:flex;align-items:center;justify-content:space-between}.llh b{font:600 40px/48px Inter,sans-serif}.llh span{font:400 28px/36px Inter,sans-serif;color:var(--mute)}
 .llrow{position:absolute;height:208px;box-sizing:border-box;border-radius:16px;background:#181515;box-shadow:inset 0 0 0 2px #434141;padding:16px;display:flex;gap:24px}
 .llrow.on{box-shadow:none}
-.llp{flex:none;width:176px;height:176px;box-sizing:border-box;border-radius:16px;background:linear-gradient(180deg,#4A4A4A,#0A0A0A);box-shadow:inset 0 0 0 2px #434141;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.llp img{width:148px;height:148px;border-radius:16px;object-fit:cover}.llp span{font:600 32px/40px Inter,sans-serif;color:var(--mute);text-align:center;padding:0 16px}
+.llp{flex:none;width:176px;height:176px;border-radius:16px;display:flex;overflow:hidden;position:relative}
+.llp img{width:176px;height:176px;display:block;object-fit:cover}.llp span{font:600 32px/40px Inter,sans-serif;color:var(--mute);text-align:center;padding:0 16px}
 .llc{flex:1;min-width:0;display:flex;flex-direction:column}.llt{display:flex;align-items:center;gap:12px}.llt b{font:600 40px/48px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.llf{margin-left:auto;display:flex;align-self:flex-start;width:56px;height:56px;margin-bottom:-8px;align-items:center;justify-content:center;flex:none}
 .lld{font:400 28px/40px Inter,sans-serif;color:var(--txt2);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .llpb{margin-top:auto;display:flex;align-items:center;gap:16px}.lltm{flex:none;font:500 28px/32px Inter,sans-serif;color:#918989}.llbar{flex:1;height:8px;border-radius:4px;background:#242020}.llbar u{display:block;height:8px;border-radius:4px;background:var(--txt)}
@@ -765,8 +765,8 @@ function ArchPage(restore){
 
 /* ================= Прямой эфир · формат “Список” (Настройки → Формат экрана прямого эфира) ================= */
 const LL_CATS=[['Favourites',4],['Main',6],['Entertainment',5],['News',5],['Movies',4],['Educational',4],['Music',3],['Kids',3]];
-const LT_NAMES=['Publika','2×2','RBC','Crime and Punishment','Kinohit','Zee TV','NTV America Elite','CBC','NTV Serial','Zhivi!','Match Premier','Vesyoloe TV','Epoque','Game HD','ATR','Eurosport 1','RT','Ukraine Today','Kinopalitra','Channel 19','Shant','Ekh','FilmUA Drama'];
-const LL_EXTRA=['History','Our Music','Super','Mom','RBC','Zee TV','CBC','NTV Serial','Zhivi!','TV2 Latvia','Karusel','Cartoon','Music of Channel One','Dom Kino','Kinohit','Zvezda','Mir','Kultura','Spas','Yu','Pyatnitsa!','Euronews','RTVi','Vremya'];
+const LT_NAMES=['Artivo', 'Cadra', 'Dashline', 'Driftwell', 'Factora', 'Gigglebox', 'Hearthside', 'Kinetiq', 'Lumae', 'Neonest', 'Noctra', 'Orbiq', 'Plink', 'Rambleway', 'Questrel', 'Saffra', 'Flickerbay', 'Verdune', 'Veyra', 'Yestara', 'Artivo HD', 'Cadra HD', 'Dashline HD'];
+const LL_EXTRA=['Artivo', 'Dashline', 'Driftwell', 'Factora', 'Gigglebox', 'Hearthside', 'Kinetiq', 'Lumae', 'Neonest', 'Noctra', 'Orbiq', 'Plink', 'Rambleway', 'Questrel', 'Saffra', 'Flickerbay', 'Verdune', 'Veyra', 'Yestara', 'Artivo HD', 'Cadra HD', 'Dashline HD'];
 const LL_PROG=['Grandma’s recipes','Weekly weather','Secrets of great paintings','Economy today','News','Series “Neighbours”, S2 E15','Movie “Homecoming”','Documentary series “Secrets of the Ocean”','Morning broadcast','Music chart'];
 const plCh=n=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?'Channel':m>=2&&m<=4&&(h<12||h>14)?'Channels':'Channels');};
 function LiveListPage(){
@@ -785,7 +785,7 @@ function LiveListPage(){
   let tx=0;o.tabs=LL_CATS.map(([t])=>{const w=chipW(t);const c=el('div','chip',{left:(X+tx)+'px',top:'164px',width:w+'px'},t);tx+=w+16;o.tabsEl.appendChild(c);return c;});
   o.heads.forEach(h=>{const e=el('div','llh',{left:X+'px',top:h.y+'px',width:W+'px'});e.innerHTML='<b></b><span>'+plCh(h.n)+'</span>';e.querySelector('b').textContent=h.cat;o.v.appendChild(e);});
   o.rowEls=o.rows.map(r=>{const e=el('div','llrow',{left:X+'px',top:r.y+'px',width:W+'px'});
-    e.innerHTML='<div class="llp">'+'<img src="'+r.src+'" width="148" height="148">'+'</div><div class="llc"><div class="llt"><b></b>'+'<i class="llf">'+IC.fav.replace(/width="40" height="40"/,'width="44" height="44"')+'</i></div><div class="lld"></div><div class="llpb"><div class="lltm">12:00 - 12:50</div><div class="llbar"><u style="width:'+r.p+'%"></u></div></div></div><div class="lla"><svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M9 5l7 7-7 7" stroke="#F7F5F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+    e.innerHTML='<div class="llp">'+'<img src="'+r.src+'" width="176" height="176">'+'</div><div class="llc"><div class="llt"><b></b>'+'<i class="llf">'+IC.fav.replace(/width="40" height="40"/,'width="44" height="44"')+'</i></div><div class="lld"></div><div class="llpb"><div class="lltm">12:00 - 12:50</div><div class="llbar"><u style="width:'+r.p+'%"></u></div></div></div><div class="lla"><svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M9 5l7 7-7 7" stroke="#F7F5F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
     e.querySelector('b').textContent=r.name;e.querySelector('.lld').textContent=r.prog;o.v.appendChild(e);return e;});
   o.track=el('div','sbar',{left:'1856px',top:'264px',height:'768px'});o.thumb=el('u');o.track.appendChild(o.thumb);o.root.appendChild(o.track);
   /* sticky section header: stays under the info bar while its section scrolls, the next one pushes it out */
@@ -854,32 +854,32 @@ function EpgPage(row){
   return o;}
 
 /* ================= Инфопанель канала v2 (Panel/Channel Info v2) — справа от сетки “Прямого эфира” ================= */
-const CI_COL=[[[11,52,163],[12,32,85]],[[132,5,76],[84,3,45]],[[233,233,233],[160,160,160]],[[134,226,100],[63,181,88]],[[233,233,233],[160,160,160]],[[62,62,62],[18,18,18]],[[62,62,62],[18,17,17]],[[11,52,163],[12,32,85]],[[62,62,62],[18,17,18]],[[61,61,61],[18,17,17]],[[62,62,62],[18,18,18]],[[62,62,62],[17,17,17]],[[252,229,86],[244,193,20]],[[190,0,30],[116,0,5]],[[207,232,78],[142,193,35]],[[249,161,91],[229,113,51]],[[50,175,79],[22,108,46]],[[10,53,163],[12,31,89]],[[63,211,234],[20,158,193]],[[107,0,15],[53,1,5]],[[252,230,86],[243,194,20]],[[233,233,233],[160,160,160]],[[132,5,76],[84,3,45]]];
+const CI_COL=[[[146,7,84],[73,1,39]],[[255,240,106],[242,183,5]],[[39,101,255],[28,46,126]],[[111,123,255],[46,58,194]],[[255,255,255],[140,140,140]],[[255,240,106],[242,183,5]],[[74,74,74],[10,10,10]],[[10,59,184],[13,26,69]],[[0,183,170],[10,110,102]],[[146,7,84],[73,1,39]],[[143,216,255],[47,143,224]],[[197,155,255],[123,75,224]],[[211,0,37],[95,0,0]],[[111,123,255],[46,58,194]],[[255,176,103],[224,99,42]],[[74,74,74],[10,10,10]],[[74,74,74],[10,10,10]],[[226,245,90],[125,181,26]],[[255,240,106],[242,183,5]],[[39,101,255],[28,46,126]],[[146,7,84],[73,1,39]],[[255,240,106],[242,183,5]],[[39,101,255],[28,46,126]]];
 /* [name, slots back (30 min), programmes [title, min] — first one is on air; null = no EPG] */
 const CI_DATA=[
- ['Publika TV',1,[['Morning news',60],['Economy this week',30],['Public opinion',60],['News',30]]],
- ['2x2',0,[['Cartoon “The Simpsons”, S32 E4',30],['Cartoon “Futurama”',30],['Cartoon “Family Guy”',30],['Cartoon “American Dad”',30]]],
- ['RBC',2,[['Business morning',120],['Top news',15],['Markets',45],['Daytime broadcast',60]]],
- ['Crime and Punishment',1,[['Docuseries “The Investigation Was Led By…” with Leonid Kanevsky',60],['Docuseries “Criminal Russia”',45],['Series “Streets of Broken Lights”, S3 E12',60],['Docuseries “Secrets of Investigation”',60]]],
- ['Kinohit',2,[['Movie “Homecoming”',120],['Movie “The Last Flight”',105],['Movie “The Icebreaker”',120],['Movie “The Crew”',135]]],
- ['Zee TV',0,[['Series “Kumkum Bhagya”, E312',30],['Series “Kundali Bhagya”',30],['Show “Dance with Zee”',60],['Bollywood news',30]]],
- ['NTV America',0,[['Today',30],['Series “Sea Patrol”, S1 E5',60],['Grandma’s recipes',30],['Series “The Dog”, S4 E8',60]]],
- ['CBC News Network Canada',1,[['CBC News: The National',60],['Canada Tonight',60],['Power & Politics',60],['The Weather Network',30]]],
- ['NTV Serial',1,[['Series “Sea Patrol”, S1 E5',60],['Series “Sea Patrol”, S1 E6',60],['Series “Secrets of Investigation”, S2 E1',60],['Series “Liteyny”, S4 E3',60]]],
- ['Zhivi!',0,[['Yoga for beginners',30],['Grandma’s recipes',45],['Healthy back',30],['Garden and allotment',60]]],
- ['Match Premier HD',1,[['Football. Premier League. Spartak vs Zenit',120],['After Football',60],['Football. Premier League. Round review',60],['All on Match!',60]]],
- ['Vesyoloe TV',0,[['Cartoon “Kikoriki”',30],['Cartoon “The Fixies”',30],['Cartoon “Masha and the Bear”',30],['Cartoon “Luntik”',30]]],
- ['Epoque',0,null],
- ['Game HD',1,[['Poker tournament. Final',90]]],
- ['ATR',0,[['Haberler',30],['Documentary series',60],['Music hour',60],['Haberler',30]]],
- ['Eurosport 1',2,[['Tennis. ATP 500. 1/4 final',150],['Snooker. UK Championship',120],['Cycling. Season review',60],['Tennis. Day review',30]]],
- ['RT',0,[['News',30],['Documentary project',30],['Interview',30],['News',30]]],
- ['Ukraine Today',0,null],
- ['Kinopalitra',3,[['Movie “The Irony of Fate”',180],['Movie “Office Romance”',150],['Movie “The Garage”',105],['Movie “Station for Two”',140]]],
- ['Nashe Novoe Kino',1,[['Movie “The Icebreaker”',120],['Movie “Going Vertical”',135],['Movie “Salyut 7”',115],['Movie “T-34”',140]]],
- ['Shant TV',0,[['Armenia news',30],['Series “The Road Home”, E45',60],['Concert',90],['News',30]]],
- ['EX TV',1,[['Movie “Blade Runner”',120],['Movie “Alien”',115],['Movie “Stalker”',160]]],
- ['FilmUADrama',0,[['Series “The Serf”, S2 E14',60],['Series “The Serf”, S2 E15',60],['Series “Dark Waters”',60],['Series “Matchmakers”, S1 E1',60]]]];
+ ['Artivo',1,[['Morning news',60],['Economy this week',30],['Public opinion',60],['News',30]]],
+ ['Cadra',0,[['Cartoon “The Simpsons”, S32 E4',30],['Cartoon “Futurama”',30],['Cartoon “Family Guy”',30],['Cartoon “American Dad”',30]]],
+ ['Dashline',2,[['Business morning',120],['Top news',15],['Markets',45],['Daytime broadcast',60]]],
+ ['Driftwell',1,[['Docuseries “The Investigation Was Led By…” with Leonid Kanevsky',60],['Docuseries “Criminal Russia”',45],['Series “Streets of Broken Lights”, S3 E12',60],['Docuseries “Secrets of Investigation”',60]]],
+ ['Factora',2,[['Movie “Homecoming”',120],['Movie “The Last Flight”',105],['Movie “The Icebreaker”',120],['Movie “The Crew”',135]]],
+ ['Gigglebox',0,[['Series “Kumkum Bhagya”, E312',30],['Series “Kundali Bhagya”',30],['Show “Dance with Zee”',60],['Bollywood news',30]]],
+ ['Hearthside',0,[['Today',30],['Series “Sea Patrol”, S1 E5',60],['Grandma’s recipes',30],['Series “The Dog”, S4 E8',60]]],
+ ['Kinetiq',1,[['CBC News: The National',60],['Canada Tonight',60],['Power & Politics',60],['The Weather Network',30]]],
+ ['Lumae',1,[['Series “Sea Patrol”, S1 E5',60],['Series “Sea Patrol”, S1 E6',60],['Series “Secrets of Investigation”, S2 E1',60],['Series “Liteyny”, S4 E3',60]]],
+ ['Neonest',0,[['Yoga for beginners',30],['Grandma’s recipes',45],['Healthy back',30],['Garden and allotment',60]]],
+ ['Noctra',1,[['Football. Premier League. Spartak vs Zenit',120],['After Football',60],['Football. Premier League. Round review',60],['All on Match!',60]]],
+ ['Orbiq',0,[['Cartoon “Kikoriki”',30],['Cartoon “The Fixies”',30],['Cartoon “Masha and the Bear”',30],['Cartoon “Luntik”',30]]],
+ ['Plink',0,null],
+ ['Rambleway',1,[['Poker tournament. Final',90]]],
+ ['Questrel',0,[['Haberler',30],['Documentary series',60],['Music hour',60],['Haberler',30]]],
+ ['Saffra',2,[['Tennis. ATP 500. 1/4 final',150],['Snooker. UK Championship',120],['Cycling. Season review',60],['Tennis. Day review',30]]],
+ ['Flickerbay',0,[['News',30],['Documentary project',30],['Interview',30],['News',30]]],
+ ['Verdune',0,null],
+ ['Veyra',3,[['Movie “The Irony of Fate”',180],['Movie “Office Romance”',150],['Movie “The Garage”',105],['Movie “Station for Two”',140]]],
+ ['Yestara',1,[['Movie “The Icebreaker”',120],['Movie “Going Vertical”',135],['Movie “Salyut 7”',115],['Movie “T-34”',140]]],
+ ['Artivo HD',0,[['Armenia news',30],['Series “The Road Home”, E45',60],['Concert',90],['News',30]]],
+ ['Cadra HD',1,[['Movie “Blade Runner”',120],['Movie “Alien”',115],['Movie “Stalker”',160]]],
+ ['Dashline HD',0,[['Series “The Serf”, S2 E14',60],['Series “The Serf”, S2 E15',60],['Series “Dark Waters”',60],['Series “Matchmakers”, S1 E1',60]]]];
 /* EPG of these channels "arrives" 700 ms after the first focus: skeleton after 300 ms */
 const CI_SLOW={18:1,20:1,22:1},CI_READY={};
 const CI_CAL='<svg viewBox="0 0 84 84" width="84" height="84" fill="none"><rect x="17" y="21" width="50" height="45" rx="7" stroke="#C9C4C4" stroke-width="3.5"/><path d="M17 35h50M30 15v12M54 15v12M32 47h20" stroke="#C9C4C4" stroke-width="3.5" stroke-linecap="round"/></svg>';
@@ -1802,7 +1802,7 @@ function ListPage(kind,n,level,path,root='Archive'){
 }
 
 /* ================= page: Channel Archive ================= */
-const CHANNELS=[['Channel One Worldwide',0,[1]],['NTV',1,[1]],['REN TV',2,[2,4]],['MATCH TV',3,[2]],['TNT',4,[2]],['2x2',5,[2,7]],['Channel Five',6,[1,5]],['360°',7,[3,5]],['Belarus 24',8,[3,8]]].map(([name,img,cats],i)=>({name,img,cats,i}));
+const CHANNELS=[['Orbiq',0,[1]],['Plink',1,[1]],['Rambleway',2,[2,4]],['Questrel',3,[2]],['Saffra',4,[2]],['Flickerbay',5,[2,7]],['Verdune',6,[1,5]],['Veyra',7,[3,5]],['Yestara',8,[3,8]]].map(([name,img,cats],i)=>({name,img,cats,i}));
 const CH_CATS=['All','Main','Entertainment','News','Movies','Educational','Music','Kids','National','War'];
 const LIST_TOP=336,LIST_H=696,STRIP_D=160,CH_DEBOUNCE=350;let CHAN_VER='1',CHAN_ICONS=true;/* approved: channel archive — icons only */
 /* Ivi — partner catalogue shown as one more channel of the archive (not a live channel) */
